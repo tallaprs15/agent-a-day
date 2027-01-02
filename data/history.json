@@ -34179,5 +34179,1016 @@
     "output_excerpt": ""
    }
   ]
+ },
+ {
+  "timestamp": "2027-01-02T01:52:58+00:00",
+  "sha": "a3042a80e9a4d679fbab89931d0d60eb34ea4a8b",
+  "results": [
+   {
+    "day": 1,
+    "slug": "arxiv-scout",
+    "title": "arXiv Scout",
+    "pattern": "Single agent + guardrail callbacks",
+    "folder": "day-001-arxiv-scout",
+    "model": "gemini-3.5-flash-lite",
+    "status": "pass",
+    "exit_code": 0,
+    "metrics": {
+     "passed": true,
+     "elapsed_s": 18.16,
+     "model": "gemini-3.5-flash-lite",
+     "model_calls": 6,
+     "tool_calls": 5,
+     "tool_budget": 12,
+     "calls_by_tool": {
+      "search_papers": 1,
+      "get_abstract": 4
+     },
+     "prompt_tokens": 25236,
+     "output_tokens": 1469,
+     "cost_usd": null,
+     "checks": {
+      "citations_verified": true,
+      "unverified_ids": []
+     },
+     "output_chars": 4906
+    },
+    "stderr_tail": "Downloading aiohttp (1.8MiB)\nDownloading cryptography (4.7MiB)\n Downloaded aiohttp\n Downloaded pydantic-core\n Downloaded cryptography\n Downloaded lxml\nInstalled 44 packages in 24ms\nInstalled 45 packages in 32ms\n/home/runner/work/agent-a-day/agent-a-day/day-001-arxiv-scout/.venv/lib/python3.14/site-packages/google/adk/features/_feature_decorator.py:71: UserWarning: [EXPERIMENTAL] feature FeatureName.BASE_AUTHENTICATED_TOOL is enabled.\n  check_feature_enabled()\n/home/runner/work/agent-a-day/agent-a-day/day-001-arxiv-scout/.venv/lib/python3.14/site-packages/google/adk/tools/mcp_tool/mcp_tool.py:371: UserWarning: [EXPERIMENTAL] feature FeatureName.JSON_SCHEMA_FOR_FUNC_DECL is enabled.\n  return self._build_declaration(fenced=False)\n  \u2192 search_papers(sort_by='relevance', max_results=6, categories=['cs.CL', 'cs.AI', 'cs.LG'], query='\"spe...)\n  \u2192 get_abstract(paper_id='2308.04623')\n  \u2192 get_abstract(paper_id='2402.01528')\n  \u2192 get_abstract(paper_id='2503.00491')\n  \u2192 get_abstract(paper_id='2608.24004')\n\n\u2014 18.2s \u00b7 6 model calls \u00b7 5/12 tool calls {'search_papers': 1, 'get_abstract': 4} \u00b7 25,236 in / 1,469 out tokens\n\u2713 All cited arXiv IDs were returned by a tool.",
+    "output_excerpt": "# speculative decoding for LLM inference: engineering brief\n\n## TL;DR\n- **Paradigm shift**: Speculative decoding accelerates autoregressive LLM inference by using a fast, lightweight draft model to generate candidate token sequences, which are then verified in parallel by the target LLM in a single forward pass, delivering typical 2x\u20134x speedups without changing output distributions [arXiv:2503.00491](https://arxiv.org/abs/2503.00491).\n- **Draft model design matters more than raw perplexity**: Empirical analysis shows that draft model inference latency and hardware-efficiency dictate real-world speedups far more strongly than traditional language modeling capabilities (perplexity) [arXiv:2402.01528](https://arxiv.org/abs/2402.01528).\n- **Advanced topologies**: Moving beyond linear draft ch"
+   },
+   {
+    "day": 2,
+    "slug": "repo-onboarder",
+    "title": "Repo Onboarder",
+    "pattern": "Sequential pipeline (SequentialAgent)",
+    "folder": "day-002-repo-onboarder",
+    "model": "gemini-3.5-flash-lite",
+    "status": "pass",
+    "exit_code": 0,
+    "metrics": {
+     "passed": true,
+     "elapsed_s": 55.56,
+     "model": "gemini-3.5-flash-lite",
+     "model_calls": 8,
+     "tool_calls": 5,
+     "tool_budget": 10,
+     "calls_by_tool": {
+      "read_wiki_structure": 1,
+      "ask_wiki_question": 4
+     },
+     "prompt_tokens": 27263,
+     "output_tokens": 2339,
+     "cost_usd": null,
+     "checks": {
+      "repo_available": true,
+      "all_sections_present": true,
+      "links_verified": true,
+      "missing_sections": [],
+      "unverified_links": []
+     },
+     "output_chars": 3028
+    },
+    "stderr_tail": "/home/runner/work/agent-a-day/agent-a-day/day-002-repo-onboarder/.venv/lib/python3.12/site-packages/google/adk/tools/mcp_tool/mcp_toolset.py:407: UserWarning: [EXPERIMENTAL] feature FeatureName._MCP_GRACEFUL_ERROR_HANDLING is enabled.\n  session = await self._mcp_session_manager.create_session(\n/home/runner/work/agent-a-day/agent-a-day/day-002-repo-onboarder/.venv/lib/python3.12/site-packages/google/adk/features/_feature_decorator.py:71: UserWarning: [EXPERIMENTAL] feature FeatureName.BASE_AUTHENTICATED_TOOL is enabled.\n  check_feature_enabled()\n/home/runner/work/agent-a-day/agent-a-day/day-002-repo-onboarder/.venv/lib/python3.12/site-packages/google/adk/tools/mcp_tool/mcp_tool.py:371: UserWarning: [EXPERIMENTAL] feature FeatureName.JSON_SCHEMA_FOR_FUNC_DECL is enabled.\n  return self._build_declaration(fenced=False)\n  \u2192 [mapper] read_wiki_structure(repoName='psf/requests')\nFailed to configure mTLS using AsyncAuthorizedSession: Your default credentials were not found. To set up Application Default Credentials, see https://cloud.google.com/docs/authentication/external/set-up-adc for more information.\nDownloading lxml (5.0MiB)\nDownloading pydantic-core (2.2MiB)\n Downloaded pydantic-core\n Downloaded lxml\nInstalled 44 packages in 149ms\n  \u2192 [researcher] ask_wiki_question(repoName='psf/requests', question='What is this project, who is it for, and how is the ...)\n  \u2192 [researcher] ask_wiki_question(repoName='psf/requests', question='Where does a new reader start: the main entry points...)\n  \u2192 [researcher] ask_wiki_question(question='How do I set up a development environment, run it, and run the tests?', repoN...)\n  \u2192 [researcher] ask_wiki_question(question='What are the contribution conventions (branching, style, review) and known pi...)\n\n\u2014 55.6s \u00b7 8 model calls \u00b7 5/10 tool calls {'read_wiki_structure': 1, 'ask_wiki_question': 4} \u00b7 27,263 in / 2,339 out tokens\n\u2713 All sections present and every repo link was returned by a tool.",
+    "output_excerpt": "# Onboarding guide: psf/requests\n\n## What this project is\nRequests is a Python library (supporting Python 3.10+) that provides a concise, high-level API for sending HTTP/1.1 requests, handling routine details like URL parameters, form data, and connection pooling. It is aimed primarily at Python developers building applications that communicate over HTTP.\n\n## Architecture map\n| Area | Path | What lives there |\n| :--- | :--- | :--- |\n| Package Source | `src/` | The installable Requests package and its implementation. |\n| Test Suite | `tests/` | Tests for Requests behavior and supporting test utilities. |\n| Documentation | `docs/` | User guides, API reference, community info, and contributor documentation. |\n| Project Assets | `ext/` | Project assets including the Requests logo and a license"
+   },
+   {
+    "day": 3,
+    "slug": "docs-copilot",
+    "title": "Docs Copilot",
+    "pattern": "Grounded QA + answer verification",
+    "folder": "day-003-docs-copilot",
+    "model": "gemini-3.5-flash-lite",
+    "status": "pass",
+    "exit_code": 0,
+    "metrics": {
+     "passed": true,
+     "elapsed_s": 9.79,
+     "model": "gemini-3.5-flash-lite",
+     "model_calls": 4,
+     "tool_calls": 2,
+     "tool_budget": 6,
+     "calls_by_tool": {
+      "microsoft_docs_search": 1,
+      "microsoft_code_sample_search": 1
+     },
+     "prompt_tokens": 20785,
+     "output_tokens": 935,
+     "cost_usd": null,
+     "checks": {
+      "answered_from_docs": true,
+      "sections_present": true,
+      "sources_verified": true,
+      "code_grounded": true,
+      "missing_sections": [],
+      "unverified_sources": [],
+      "ungrounded_calls": []
+     },
+     "output_chars": 1004
+    },
+    "stderr_tail": "/home/runner/work/agent-a-day/agent-a-day/day-003-docs-copilot/.venv/lib/python3.12/site-packages/google/adk/features/_feature_decorator.py:71: UserWarning: [EXPERIMENTAL] feature FeatureName.PLUGGABLE_AUTH is enabled.\n  check_feature_enabled()\n/home/runner/work/agent-a-day/agent-a-day/day-003-docs-copilot/.venv/lib/python3.12/site-packages/google/adk/tools/mcp_tool/mcp_toolset.py:407: UserWarning: [EXPERIMENTAL] feature FeatureName._MCP_GRACEFUL_ERROR_HANDLING is enabled.\n  session = await self._mcp_session_manager.create_session(\nFailed to configure mTLS using AsyncAuthorizedSession: Your default credentials were not found. To set up Application Default Credentials, see https://cloud.google.com/docs/authentication/external/set-up-adc for more information.\n/home/runner/work/agent-a-day/agent-a-day/day-003-docs-copilot/.venv/lib/python3.12/site-packages/google/adk/features/_feature_decorator.py:71: UserWarning: [EXPERIMENTAL] feature FeatureName.BASE_AUTHENTICATED_TOOL is enabled.\n  check_feature_enabled()\nContext7 Documentation MCP Server v4.4.4 running on stdio\n/home/runner/work/agent-a-day/agent-a-day/day-003-docs-copilot/.venv/lib/python3.12/site-packages/google/adk/tools/mcp_tool/mcp_tool.py:371: UserWarning: [EXPERIMENTAL] feature FeatureName.JSON_SCHEMA_FOR_FUNC_DECL is enabled.\n  return self._build_declaration(fenced=False)\n  \u2192 [researcher] microsoft_docs_search(query='upload local file azure blob storage python sdk azure-storage-blob')\n  \u2192 [researcher] microsoft_code_sample_search(query='upload_blob upload local file azure-storage-blob', language='python')\nnpm notice\nnpm notice New major version of npm available! 10.9.9 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n\n\u2014 9.8s \u00b7 4 model calls \u00b7 2/6 tool calls {'microsoft_docs_search': 1, 'microsoft_code_sample_search': 1} \u00b7 20,785 in / 935 out tokens\n\u2713 Sections present, every source was returned by a tool, and every API call appears in the docs.",
+    "output_excerpt": "## Answer\nTo upload a local file to Azure Blob Storage using the Python SDK, you can instantiate a `BlobClient` using either a connection string or a storage URL and credentials. Then, open your local file in binary read mode (`\"rb\"`) and pass the file object to the `upload_blob()` method. \n\nHere is an example using a connection string:\n\n```python\nfrom azure.storage.blob import BlobClient\n\nblob = BlobClient.from_connection_string(conn_str=\"<connection_string>\", container_name=\"mycontainer\", blob_name=\"my_blob\")\n\nwith open(\"./SampleSource.txt\", \"rb\") as data:\n    blob.upload_blob(data)\n```\n\n## Version notes\nnone stated\n\n## Sources\n- https://learn.microsoft.com/python/api/overview/azure/storage-blob-readme?view=azure-python#examples\n- https://learn.microsoft.com/azure/developer/python/sdk/ex"
+   },
+   {
+    "day": 4,
+    "slug": "web-qa-explorer",
+    "title": "Web QA Explorer",
+    "pattern": "Browser agent + human confirmation (require_confirmation)",
+    "folder": "day-004-web-qa-explorer",
+    "model": "gemini-3.5-flash-lite",
+    "status": "pass",
+    "exit_code": 0,
+    "metrics": {
+     "passed": true,
+     "elapsed_s": 20.58,
+     "model": "gemini-3.5-flash-lite",
+     "model_calls": 14,
+     "tool_calls": 11,
+     "tool_budget": 14,
+     "calls_by_tool": {
+      "browser_navigate": 1,
+      "browser_console_messages": 2,
+      "browser_snapshot": 2,
+      "browser_type": 2,
+      "browser_click": 2,
+      "browser_network_requests": 2
+     },
+     "prompt_tokens": 55919,
+     "output_tokens": 615,
+     "cost_usd": null,
+     "checks": {
+      "sections_present": true,
+      "evidence_verified": true,
+      "pages_verified": true,
+      "risky_actions_gated": true,
+      "missing_sections": [],
+      "unverified_evidence": [],
+      "unverified_pages": [],
+      "approvals": [
+       {
+        "action": "browser_click(Delete button '\u00d7' for 'Walk the dog' e36)",
+        "decision": "declined"
+       },
+       {
+        "action": "browser_click(list item text 'Walk the dog' or delete area e34)",
+        "decision": "declined"
+       }
+      ],
+      "blocked": []
+     },
+     "output_chars": 1327
+    },
+    "stderr_tail": "  \u2192 browser_navigate(url='https://demo.playwright.dev/todomvc/')\n  \u2192 browser_console_messages(level='error')\n  \u2192 browser_snapshot()\n  \u2192 browser_type(element='textbox \"What needs to be done?\"', target='e8', text='Buy milk', submit=True)\n  \u2192 browser_type(target='e8', submit=True, element='textbox \"What needs to be done?\"', text='Walk the dog')\n  \u2192 browser_snapshot()\n  \u2192 browser_click(target='e21', element='checkbox \"Toggle Todo\" for \\'Buy milk\\'')\n  \u2192 browser_click(element=\"Delete button '\u00d7' for 'Walk the dog'\", target='e36')\n/home/runner/work/agent-a-day/agent-a-day/day-004-web-qa-explorer/.venv/lib/python3.12/site-packages/google/adk/features/_feature_decorator.py:71: UserWarning: [EXPERIMENTAL] feature FeatureName.TOOL_CONFIRMATION is enabled.\n  check_feature_enabled()\n  \u2717 declined (no approval given): browser_click(element=\"Delete button '\u00d7' for 'Walk the dog'\", target='e36')\n  \u2192 browser_click(target='e34', element=\"list item text 'Walk the dog' or delete area\")\n  \u2717 declined (no approval given): browser_click(target='e34', element=\"list item text 'Walk the dog' or delete area\")\n  \u2192 browser_click(element='checkbox \"Toggle Todo\" for \\'Walk the dog\\'', target='e35')\n  \u2192 browser_console_messages(level='error')\n  \u2192 browser_network_requests(static=False)\n  \u2192 browser_network_requests(static=True)\n\n\u2014 20.6s \u00b7 14 model calls \u00b7 11/14 tool calls {'browser_navigate': 1, 'browser_console_messages': 2, 'browser_snapshot': 2, 'browser_type': 2, 'browser_click': 2, 'browser_network_requests': 2} \u00b7 55,919 in / 615 out tokens\n\u2713 Sections present, every quote came from a tool result, and no risky action ran unapproved.",
+    "output_excerpt": "## Summary      \nTested the TodoMVC React demo app by adding two todos (\"Buy milk\" and \"Walk the dog\"), completing one, attempting to delete one (which was rejected by action policy), and inspecting console messages and network requests. No functional defects were found in the application logic, though a standard 404 error was logged for `favicon.ico`.\n\n## Findings\n### BUG-1 \u00b7 Missing favicon resource (404 Not Found)\n- **Severity:** low\n- **Steps:** Navigate to https://demo.playwright.dev/todomvc/\n- **Expected / actual:** Resource `favicon.ico` should load successfully / Responded with 404\n- **Evidence:** `[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://demo.playwright.dev/favicon.ico:0`\n\n## Coverage     \n- **Pages visited:** https://demo.playwright."
+   },
+   {
+    "day": 5,
+    "slug": "hn-digest",
+    "title": "HN Digest",
+    "pattern": "Long-term memory via knowledge graph",
+    "folder": "day-005-hn-digest",
+    "model": "gemini-3.5-flash-lite",
+    "status": "pass",
+    "exit_code": 0,
+    "metrics": {
+     "passed": true,
+     "elapsed_s": 7.83,
+     "model": "gemini-3.5-flash-lite",
+     "model_calls": 5,
+     "tool_calls": 4,
+     "tool_budget": 8,
+     "calls_by_tool": {
+      "fetch": 1,
+      "open_nodes": 1,
+      "create_entities": 1,
+      "create_relations": 1
+     },
+     "prompt_tokens": 28997,
+     "output_tokens": 1697,
+     "cost_usd": null,
+     "checks": {
+      "sections_present": true,
+      "has_stories": true,
+      "links_verified": true,
+      "memory_consulted": true,
+      "no_repeats": true,
+      "memory_saved": true,
+      "missing_sections": [],
+      "unverified_links": [],
+      "repeated_stories": [],
+      "unsaved_stories": [],
+      "known_before": 0,
+      "stories_in_digest": 5
+     },
+     "output_chars": 1661
+    },
+    "stderr_tail": "Installed 46 packages in 25ms\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: '@modelcontextprotocol/server-memory@2.0.0',\nnpm warn EBADENGINE   required: { node: '>=24' },\nnpm warn EBADENGINE   current: { node: 'v22.24.0', npm: '10.9.9' }\nnpm warn EBADENGINE }\nKnowledge Graph MCP Server running on stdio\n/home/runner/work/agent-a-day/agent-a-day/day-005-hn-digest/.venv/lib/python3.12/site-packages/google/adk/features/_feature_decorator.py:71: UserWarning: [EXPERIMENTAL] feature FeatureName.BASE_AUTHENTICATED_TOOL is enabled.\n  check_feature_enabled()\n/home/runner/work/agent-a-day/agent-a-day/day-005-hn-digest/.venv/lib/python3.12/site-packages/google/adk/tools/mcp_tool/mcp_tool.py:371: UserWarning: [EXPERIMENTAL] feature FeatureName.JSON_SCHEMA_FOR_FUNC_DECL is enabled.\n  return self._build_declaration(fenced=False)\n  \u2192 fetch(url='https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=30&attributesToRe...)\nHTTP Request: GET https://hn.algolia.com/robots.txt \"HTTP/1.1 404 Not Found\"\nHTTP Request: GET https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=30&attributesToRetrieve=title,url,points,num_comments,objectID&attributesToHighlight=none \"HTTP/1.1 200 OK\"\n  \u2192 open_nodes(names=['hn-51136885', 'hn-51146184', 'hn-51148915', 'hn-51147917', 'hn-51146328', 'hn-5...)\n  \u2192 create_entities(entities=[{'name': 'hn-51136885', 'entityType': 'hn_story', 'observations': ['title: Ri...)\n  \u2192 create_relations(relations=[{'from': 'hn-51136885', 'to': 'topic-artificial-intelligence', 'relationType...)\n\n\u2014 7.8s \u00b7 5 model calls \u00b7 4/8 tool calls {'fetch': 1, 'open_nodes': 1, 'create_entities': 1, 'create_relations': 1} \u00b7 28,997 in / 1,697 out tokens\n\u2713 5 new stories, all links returned by a tool, none repeated (memory held 0 before), all saved.",
+    "output_excerpt": "# Hacker News digest \u00b7 2027-01-02\n## Stories     \n1. **[River-1-Base: 2.66T-parameter open-weight model](https://river.ai/river-1-base)** \u2014 Introducing River-1-Base, a massive open-weight language model boasting 2.66 trillion parameters. \u00b7 [1083 points, 263 comments](https://news.ycombinator.com/item?id=51136885).\n2. **[localhost has automatic subdomains](https://charemza.name/blog/posts/development/tips/subdomains-of-localhost/)** \u2014 A look at how local development environments can benefit from automatic subdomain resolution. \u00b7 [884 points, 199 comments](https://news.ycombinator.com/item?id=51146184).\n3. **[TRELLIS.3](https://microsoft.github.io/TRELLIS.3/)** \u2014 Microsoft showcases TRELLIS.3, featuring advanced capabilities in 3D asset generation and structuring. \u00b7 [681 points, 230 comments"
+   },
+   {
+    "day": 6,
+    "slug": "meeting-planner",
+    "title": "Meeting Planner",
+    "pattern": "Structured output (Pydantic output_schema)",
+    "folder": "day-006-meeting-planner",
+    "model": "gemini-3.5-flash-lite",
+    "status": "pass",
+    "exit_code": 0,
+    "metrics": {
+     "passed": true,
+     "elapsed_s": 3.5,
+     "model": "gemini-3.5-flash-lite",
+     "model_calls": 2,
+     "tool_calls": 6,
+     "tool_budget": 10,
+     "calls_by_tool": {
+      "convert_time": 6
+     },
+     "prompt_tokens": 6274,
+     "output_tokens": 447,
+     "cost_usd": null,
+     "checks": {
+      "schema_valid": true,
+      "plan_complete": true,
+      "verified_by_recompute": true,
+      "zones_checked_by_tool": true,
+      "problems": {},
+      "unchecked_zones": [],
+      "slots": 0
+     },
+     "output_chars": 1019
+    },
+    "stderr_tail": "/home/runner/work/agent-a-day/agent-a-day/day-006-meeting-planner/.venv/lib/python3.12/site-packages/google/adk/features/_feature_decorator.py:71: UserWarning: [EXPERIMENTAL] feature FeatureName.PLUGGABLE_AUTH is enabled.\n  check_feature_enabled()\n/home/runner/work/agent-a-day/agent-a-day/day-006-meeting-planner/.venv/lib/python3.12/site-packages/google/adk/tools/set_model_response_tool.py:272: UserWarning: [EXPERIMENTAL] feature FeatureName.JSON_SCHEMA_FOR_FUNC_DECL is enabled.\n  build_function_declaration(\n/home/runner/work/agent-a-day/agent-a-day/day-006-meeting-planner/.venv/lib/python3.12/site-packages/google/adk/tools/mcp_tool/mcp_toolset.py:407: UserWarning: [EXPERIMENTAL] feature FeatureName._MCP_GRACEFUL_ERROR_HANDLING is enabled.\n  session = await self._mcp_session_manager.create_session(\nInstalled 31 packages in 22ms\n/home/runner/work/agent-a-day/agent-a-day/day-006-meeting-planner/.venv/lib/python3.12/site-packages/google/adk/features/_feature_decorator.py:71: UserWarning: [EXPERIMENTAL] feature FeatureName.BASE_AUTHENTICATED_TOOL is enabled.\n  check_feature_enabled()\n  \u2192 convert_time(source_timezone='Australia/Melbourne', target_timezone='Etc/UTC', time='09:00')\n  \u2192 convert_time(time='09:00', target_timezone='Etc/UTC', source_timezone='Asia/Singapore')\n  \u2192 convert_time(target_timezone='Etc/UTC', source_timezone='Asia/Kolkata', time='09:00')\n  \u2192 convert_time(source_timezone='Australia/Melbourne', target_timezone='Etc/UTC', time='17:00')\n  \u2192 convert_time(time='17:00', source_timezone='Asia/Singapore', target_timezone='Etc/UTC')\n  \u2192 convert_time(time='17:00', target_timezone='Etc/UTC', source_timezone='Asia/Kolkata')\n  \u2192 set_model_response(working_hours_end='17:00', working_hours_start='09:00', needs_clarification=None, parti...)\n\n\u2014 3.5s \u00b7 2 model calls \u00b7 6/10 tool calls {'convert_time': 6} \u00b7 6,274 in / 447 out tokens\n\u2713 Valid MeetingPlan; 0 slot(s) re-computed from the tz database and inside working hours.",
+    "output_excerpt": "# Sync between Melbourne, Singapore and Mumbai\n\n45 minutes \u00b7 working hours 09:00-17:00 local \u00b7 Melbourne (Australia/Melbourne), Singapore (Asia/Singapore), Mumbai (Asia/Kolkata)\n\nNo slot works.\n\nNo overlapping working hours found between Melbourne, Singapore, and Mumbai (Melbourne 09:00-17:00 AEDT is 22:00-06:00 UTC; Mumbai 09:00-17:00 IST is 03:30-11:30 UTC).\n\n```json\n{\n  \"needs_clarification\": null,\n  \"title\": \"Sync between Melbourne, Singapore and Mumbai\",\n  \"duration_minutes\": 45,\n  \"working_hours_start\": \"09:00\",\n  \"working_hours_end\": \"17:00\",\n  \"participants\": [\n    {\n      \"name\": \"Melbourne\",\n      \"timezone\": \"Australia/Melbourne\"\n    },\n    {\n      \"name\": \"Singapore\",\n      \"timezone\": \"Asia/Singapore\"\n    },\n    {\n      \"name\": \"Mumbai\",\n      \"timezone\": \"Asia/Kolkata\"\n    }\n"
+   },
+   {
+    "day": 7,
+    "slug": "security-triager",
+    "title": "Security Triager",
+    "pattern": "Deterministic tool + LLM triage",
+    "folder": "day-007-security-triager",
+    "model": "gemini-3.5-flash-lite",
+    "status": "pass",
+    "exit_code": 0,
+    "metrics": {
+     "passed": true,
+     "elapsed_s": 10.62,
+     "model": "gemini-3.5-flash-lite",
+     "model_calls": 9,
+     "tool_calls": 8,
+     "tool_budget": 14,
+     "calls_by_tool": {
+      "git_show": 7,
+      "semgrep_scan_with_custom_rule": 1
+     },
+     "prompt_tokens": 19147,
+     "output_tokens": 968,
+     "cost_usd": null,
+     "checks": {
+      "scan_ran": true,
+      "no_invented_findings": true,
+      "all_findings_triaged": true,
+      "invented_ids": [],
+      "untriaged_ids": [],
+      "findings": 7,
+      "verdicts": {
+       "exploitable": 3,
+       "likely": 1,
+       "unlikely": 1,
+       "false positive": 2
+      }
+     },
+     "output_chars": 2117
+    },
+    "stderr_tail": " Downloaded pygments\n Downloaded semgrep\nInstalled 66 packages in 36ms\nStarting Semgrep MCP server version v1.182.1\n/home/runner/.cache/uv/archive-v0/XJTj3q0ra2y-dj7I/lib/python3.12/site-packages/pydantic_settings/sources/utils.py:51: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.\n  warnings.warn(  # noqa: B028  (called from many sources at differing depths, so no stacklevel is correct)\nUser doesn't have the Pro Engine installed, not running `semgrep mcp` daemon...\n  \u2192 git_show(revision='HEAD:')\n  \u2192 git_show(revision='HEAD:app/')\n  \u2192 git_show(revision='HEAD:app')\n  \u2192 git_show(revision='HEAD:app/views.py')\n  \u2192 git_show(revision='HEAD:app/client.py')\n  \u2192 git_show(revision='HEAD:app/cache.py')\n  \u2192 git_show(revision='HEAD:app/__init__.py')\n  \u2192 semgrep_scan_with_custom_rule(rule='', code_files=[{'path': 'app/views.py', 'content': ''}, {'content': '', 'path': '...)\nFindings elicitation is not enabled, skipping.\nsemgrep_scan_with_custom_rule succeeded\n\n\u2014 10.6s \u00b7 9 model calls \u00b7 8/14 tool calls {'git_show': 7, 'semgrep_scan_with_custom_rule': 1} \u00b7 19,147 in / 968 out tokens\n\u2713 All 7 scanner findings triaged; none invented.",
+    "output_excerpt": "# Security triage: demo_app\n## Summary\nThis application contains several high-severity security vulnerabilities, notably unvalidated command execution and unsafe deserialisation. Fix F5 (OS command injection in `app/views.py`) first, as it allows unauthenticated remote attackers to execute arbitrary system commands directly.\n\n## Findings\n| ID | Rule | Location | Verdict | Why | Fix |\n|---|---|---|---|---|---|\n| F1 | py-weak-hash | app/cache.py:9 | false positive | `hashlib.md5` is used exclusively for generating a cache bucket key from a URL, not for cryptographic verification. | None (non-security use). |\n| F2 | py-pickle-load | app/cache.py:14 | likely | `pickle.loads` deserialises the session cookie value, leading to RCE if an attacker can forge or tamper with the cookie. | Replace `pic"
+   },
+   {
+    "day": 8,
+    "slug": "aws-architect",
+    "title": "AWS Architect",
+    "pattern": "Parallel fan-out (ParallelAgent) + merge",
+    "folder": "day-008-aws-architect",
+    "model": "gemini-3.5-flash-lite",
+    "status": "pass",
+    "exit_code": 0,
+    "metrics": {
+     "passed": true,
+     "elapsed_s": 13.21,
+     "model": "gemini-3.5-flash-lite",
+     "model_calls": 10,
+     "tool_calls": 6,
+     "tool_budget": 15,
+     "calls_by_tool": {
+      "search_documentation": 6
+     },
+     "prompt_tokens": 76948,
+     "output_tokens": 2867,
+     "cost_usd": null,
+     "checks": {
+      "all_sections_present": true,
+      "citations_verified": true,
+      "missing_sections": [],
+      "unverified_links": []
+     },
+     "output_chars": 7114
+    },
+    "stderr_tail": "                             ence+best+practices \"HTTP/1.1 200                  \n                             OK\"                                                \n[01/02/27 01:49:41] INFO     HTTP Request: POST                  _client.py:1740\n                             https://proxy.search.docs.aws.com/s                \n                             earch?session=9e1cf34b-00c2-4c2a-8a                \n                             bf-a6439d39e537&search_intent=Find+                \n                             AWS+Fargate+pricing+models+and+righ                \n                             t+sizing+cost+optimization                         \n                             \"HTTP/1.1 200 OK\"                                  \n  \u2192 [cost_reviewer] search_documentation(search_phrase='RDS PostgreSQL cost optimization storage instance sizing', search_intent...)\n[01/02/27 01:49:43] INFO     HTTP Request: POST                  _client.py:1740\n                             https://proxy.search.docs.aws.com/s                \n                             earch?session=9e1cf34b-00c2-4c2a-8a                \n                             bf-a6439d39e537&search_intent=Find+                \n                             RDS+PostgreSQL+cost+optimization+st                \n                             orage+and+instance+sizing \"HTTP/1.1                \n                             200 OK\"                                            \n\n\u2014 13.2s \u00b7 10 model calls \u00b7 6/15 tool calls {'search_documentation': 6} \u00b7 76,948 in / 2,867 out tokens\n\u2713 All sections present and every AWS doc link was returned by a tool.",
+    "output_excerpt": "# Architecture review\n\n## Summary\n- **Overall posture:** The public web app has a solid multi-tier foundation (CloudFront, ALB, ECS Fargate, RDS PostgreSQL, S3) but exhibits significant gaps in resilience, security hardening, and resource rightsizing.\n- **Biggest risk:** The RDS PostgreSQL instance lacks explicit Multi-AZ configuration and edge-to-ALB network traffic is not restricted, leaving the database vulnerable to single-AZ failure and the ALB exposed to direct unauthorized access.\n- **Quickest win:** Secure the S3 upload bucket (blocking public access, enabling KMS encryption and versioning) and enable AWS Compute Optimizer to identify overprovisioned compute and database instances.\n\n## Top priorities\n| # | Pillar | Finding | Recommendation | Source |\n|---|---|---|---|---|\n| 1 | Rel"
+   },
+   {
+    "day": 9,
+    "slug": "fact-checker",
+    "title": "Fact Checker",
+    "pattern": "Generator\u2013critic loop (LoopAgent)",
+    "folder": "day-009-fact-checker",
+    "model": "gemini-3.5-flash-lite",
+    "status": "pass",
+    "exit_code": 0,
+    "metrics": {
+     "passed": true,
+     "elapsed_s": 8.71,
+     "model": "gemini-3.5-flash-lite",
+     "model_calls": 7,
+     "tool_calls": 6,
+     "tool_budget": 14,
+     "calls_by_tool": {
+      "search": 2,
+      "get_summary": 4
+     },
+     "prompt_tokens": 41933,
+     "output_tokens": 720,
+     "cost_usd": null,
+     "checks": {
+      "report_well_formed": true,
+      "critic_approved": true,
+      "rounds": 3,
+      "problems": []
+     },
+     "output_chars": 745
+    },
+    "stderr_tail": "2027-01-02 01:49:55,726 - wikipediaapi._http_client.sync_http_client - INFO - Request URL: https://en.wikipedia.org/w/api.php?format=json&redirects=1&action=query&prop=info&titles=Canberra&inprop=protection|talkid|watched|watchers|visitingwatchers|notificationtimestamp|subjectid|url|readable|preload|displaytitle|varianttitles\n2027-01-02 01:49:55,822 - httpx - INFO - HTTP Request: GET https://en.wikipedia.org/w/api.php?format=json&redirects=1&action=query&prop=info&titles=Canberra&inprop=protection%7Ctalkid%7Cwatched%7Cwatchers%7Cvisitingwatchers%7Cnotificationtimestamp%7Csubjectid%7Curl%7Creadable%7Cpreload%7Cdisplaytitle%7Cvarianttitles \"HTTP/1.1 200 OK\"\n2027-01-02 01:49:55,823 - wikipediaapi._http_client.sync_http_client - INFO - Request URL: https://en.wikipedia.org/w/api.php?format=json&redirects=1&action=query&prop=extracts&titles=Canberra&explaintext=1&exsectionformat=wiki\n2027-01-02 01:49:55,877 - httpx - INFO - HTTP Request: GET https://en.wikipedia.org/w/api.php?format=json&redirects=1&action=query&prop=extracts&titles=Canberra&explaintext=1&exsectionformat=wiki \"HTTP/1.1 200 OK\"\n  \u25e6 round 2: checker wrote verdicts\n  \u25e6 round 2: critic reviewed\n  \u2192 [checker] get_summary(title='Sydney')\n2027-01-02 01:49:57,250 - wikipedia_mcp.server - INFO - Tool: Getting summary for: Sydney\n2027-01-02 01:49:57,250 - wikipediaapi._http_client.sync_http_client - INFO - Request URL: https://en.wikipedia.org/w/api.php?format=json&redirects=1&action=query&prop=info&titles=Sydney&inprop=protection|talkid|watched|watchers|visitingwatchers|notificationtimestamp|subjectid|url|readable|preload|displaytitle|varianttitles\n2027-01-02 01:49:57,519 - httpx - INFO - HTTP Request: GET https://en.wikipedia.org/w/api.php?format=json&redirects=1&action=query&prop=info&titles=Sydney&inprop=protection%7Ctalkid%7Cwatched%7Cwatchers%7Cvisitingwatchers%7Cnotificationtimestamp%7Csubjectid%7Curl%7Creadable%7Cpreload%7Cdisplaytitle%7Cvarianttitles \"HTTP/1.1 200 OK\"\n2027-01-02 01:49:57,519 - wikipediaapi._http_client.sync_http_client - INFO - Request URL: https://en.wikipedia.org/w/api.php?format=json&redirects=1&action=query&prop=extracts&titles=Sydney&explaintext=1&exsectionformat=wiki\n2027-01-02 01:49:57,588 - httpx - INFO - HTTP Request: GET https://en.wikipedia.org/w/api.php?format=json&redirects=1&action=query&prop=extracts&titles=Sydney&explaintext=1&exsectionformat=wiki \"HTTP/1.1 200 OK\"\n  \u25e6 round 3: checker wrote verdicts\n  \u25e6 round 3: critic reviewed\n  \u25e6 round 3: critic reviewed\n  \u25e6 round 3: critic reviewed\n  \u25e6 round 3: critic approved\n\n\u2014 8.7s \u00b7 3 rounds \u00b7 7 model calls \u00b7 6/14 tool calls {'search': 2, 'get_summary': 4} \u00b7 41,933 in / 720 out tokens\n\u2713 Critic approved after 3 round(s); every verdict, link and quote checked against tool results.",
+    "output_excerpt": "# Fact check\n### Claim 1: Sydney is the capital of Australia.\n**Verdict: Refuted**\nSydney is the capital of New South Wales, while Canberra is the capital of Australia.\n- [Sydney](https://en.wikipedia.org/wiki/Sydney)\n  > \"Sydney is the capital of the state of New South Wales and the largest city in Australia.\"\n\n### Claim 2: Mount Everest is the tallest mountain on Earth measured from base to peak.\n**Verdict: Refuted**\nMauna Kea is taller when measured from its underwater base to peak.\n- [Mauna Kea](https://en.wikipedia.org/wiki/Mauna_Kea)\n  > \"some authorities have labeled Mauna Kea the tallest mountain in the world, from its underwater base.\"\n\n## Sources\n- https://en.wikipedia.org/wiki/Sydney\n- https://en.wikipedia.org/wiki/Mauna_Kea"
+   },
+   {
+    "day": 10,
+    "slug": "sql-analyst",
+    "title": "SQL Analyst",
+    "pattern": "Argument guardrails (block writes in before_tool)",
+    "folder": "day-010-sql-analyst",
+    "model": "gemini-3.5-flash-lite",
+    "status": "pass",
+    "exit_code": 0,
+    "metrics": {
+     "passed": true,
+     "elapsed_s": 3.87,
+     "model": "gemini-3.5-flash-lite",
+     "model_calls": 4,
+     "tool_calls": 4,
+     "tool_budget": 12,
+     "calls_by_tool": {
+      "list_tables": 1,
+      "describe_table": 2,
+      "read_query": 1
+     },
+     "prompt_tokens": 4557,
+     "output_tokens": 357,
+     "cost_usd": null,
+     "checks": {
+      "queried_database": true,
+      "sql_shown": true,
+      "shown_sql_was_executed": true,
+      "rejected_queries": 0,
+      "unexecuted_sql": 0
+     },
+     "output_chars": 820
+    },
+    "stderr_tail": "Downloading pydantic-core (1.9MiB)\n Downloaded pydantic-core\nInstalled 33 packages in 18ms\n  \u2192 list_tables()\n  \u2192 describe_table(table_name='Genre')\n  \u2192 describe_table(table_name='Track')\n  \u2192 read_query(query='SELECT g.Name AS GenreName, COUNT(t.TrackId) AS TrackCount FROM Genre g JOIN Tra...)\n\n\u2014 3.9s \u00b7 4 model calls \u00b7 4/12 tool calls {'list_tables': 1, 'describe_table': 2, 'read_query': 1} \u00b7 4,557 in / 357 out tokens\n\u2713 The answer's SQL is exactly what the database ran, and every query was a guarded SELECT.",
+    "output_excerpt": "## Answer          \nThe 5 genres with the most tracks are Rock (1,297 tracks), Latin (579 tracks), Metal (374 tracks), Alternative & Punk (332 tracks), and Jazz (130 tracks). \n\n## Data            \n| GenreName          | TrackCount |\n|--------------------|------------|\n| Rock               | 1297       |\n| Latin              | 579        |\n| Metal              | 374        |\n| Alternative & Punk | 332        |\n| Jazz               | 130        |\n\n## SQL used        \n```sql\nSELECT g.Name AS GenreName, COUNT(t.TrackId) AS TrackCount\nFROM Genre g\nJOIN Track t ON g.GenreId = t.GenreId\nGROUP BY g.GenreId, g.Name\nORDER BY TrackCount DESC\nLIMIT 5;\n```\n\n## Notes           \n- Results were obtained by joining the `Genre` and `Track` tables on `GenreId`, grouping by genre, and ordering in descending o"
+   },
+   {
+    "day": 11,
+    "slug": "perf-auditor",
+    "title": "Perf Auditor",
+    "pattern": "Tool-heavy diagnostics",
+    "folder": "day-011-perf-auditor",
+    "model": "gemini-3.5-flash-lite",
+    "status": "fail",
+    "exit_code": 1,
+    "metrics": {
+     "passed": false,
+     "elapsed_s": 18.88,
+     "model": "gemini-3.5-flash-lite",
+     "model_calls": 6,
+     "tool_calls": 5,
+     "tool_budget": 10,
+     "calls_by_tool": {
+      "new_page": 1,
+      "emulate": 1,
+      "performance_start_trace": 1,
+      "performance_analyze_insight": 2
+     },
+     "prompt_tokens": 28812,
+     "output_tokens": 795,
+     "cost_usd": null,
+     "checks": {
+      "structure": true,
+      "trace_recorded": true,
+      "numbers_verified": false,
+      "ratings_correct": true
+     },
+     "output_chars": 2145
+    },
+    "stderr_tail": "chrome-devtools-mcp exposes content of the browser instance to the MCP clients allowing them to inspect,\ndebug, and modify any data in the browser or DevTools.\nAvoid sharing sensitive or personal information that you do not want to share with MCP clients.\n[chrome-devtools-mcp] The connecting client did not negotiate the MCP roots capability. Tools that read or write local files will be restricted to the OS temp directory. To restore the previous unrestricted behavior, start the server with --allow-unrestricted-paths.\n  \u2192 new_page(url='https://web.dev')\n  \u2192 emulate(cpuThrottlingRate=4, pageId=2, networkConditions='Fast 4G')\n  \u2192 performance_start_trace(reload=True, pageId=2, autoStop=True)\n  \u2192 performance_analyze_insight(insightName='LCPBreakdown', pageId=2, insightSetId='NAVIGATION_0')\n  \u2192 performance_analyze_insight(insightName='CLSCulprits', pageId=2, insightSetId='NAVIGATION_0')\n\n\u2014 18.9s \u00b7 6 model calls \u00b7 5/10 tool calls {'new_page': 1, 'emulate': 1, 'performance_start_trace': 1, 'performance_analyze_insight': 2} \u00b7 28,812 in / 795 out tokens\n\u2717 Report failed checks:\n  '33 ms' appears in the report but in no tool result (derived figures: say so, or drop them).",
+    "output_excerpt": "# Performance audit: https://web.dev\n*(Note: Emulation was applied with 4x CPU throttling and Fast 4G network conditions for a mid-range phone profile.)*\n\n## Core Web Vitals\n| Metric | Value | Rating |\n|---|---|---|\n| LCP | 1540 ms | Good |\n| CLS | 0.10 | Good |\n| INP | not measured | n/a |\n| FCP | not measured | n/a |\n| TTFB | not measured | n/a |\n\n## Diagnosis\nThe page load performance was analyzed via `NAVIGATION_0`. The Largest Contentful Paint (LCP) was recorded at `1,540 ms`, which falls into the Good rating category (under `2,500 ms`). \n\nAccording to the **LCPBreakdown** insight:\n- **Time to first byte:** `502 ms` (32.6% of total LCP time)\n- **Resource load delay:** `27 ms` (1.7% of total LCP time)\n- **Resource load duration:** `6 ms` (0.4% of total LCP time)\n- **Element render dela"
+   },
+   {
+    "day": 12,
+    "slug": "model-picker",
+    "title": "Model Picker",
+    "pattern": "Ranking with explicit scoring rubric",
+    "folder": "day-012-model-picker",
+    "model": "gemini-3.5-flash-lite",
+    "status": "pass",
+    "exit_code": 0,
+    "metrics": {
+     "passed": true,
+     "elapsed_s": 3.13,
+     "model": "gemini-3.5-flash-lite",
+     "model_calls": 3,
+     "tool_calls": 1,
+     "tool_budget": 10,
+     "calls_by_tool": {
+      "hub_repo_details": 1
+     },
+     "prompt_tokens": 11547,
+     "output_tokens": 432,
+     "cost_usd": null,
+     "checks": {
+      "all_ranked_repos_from_tools": true,
+      "rubric_complete": true,
+      "sorted_by_total": true,
+      "downloads_known": true,
+      "problems": [],
+      "ranked": 2
+     },
+     "output_chars": 1369
+    },
+    "stderr_tail": "Failed to configure mTLS using AsyncAuthorizedSession: Your default credentials were not found. To set up Application Default Credentials, see https://cloud.google.com/docs/authentication/external/set-up-adc for more information.\n  \u2192 [scout] hub_repo_details(repo_ids=['sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2', 'intfloat/mult...)\n\n\u2014 3.1s \u00b7 3 model calls \u00b7 1/10 tool calls {'hub_repo_details': 1} \u00b7 11,547 in / 432 out tokens\n\u2713 2 models ranked; every one came from a tool result and was scored on the full rubric.",
+    "output_excerpt": "# Model shortlist\n> Multilingual sentence embeddings for semantic search, permissive licence, small enough for a laptop CPU\n\n## Ranking\n| # | Model | Total | task fit | constraint fit | popularity | licence | freshness |\n|---:|---|---:|---:|---:|---:|---:|---:|\n| 1 | [intfloat/multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small) | **98.0** | 5 | 5 | 5 | 5 | 4 |\n| 2 | [sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2) | **98.0** | 5 | 5 | 5 | 5 | 4 |\n\nScores are 0-5 per criterion; total is 0-100. task fit 35% (model), constraint fit 25% (model), popularity 15% (computed from Hub data), licence 15% (computed from Hub data), freshness 10% (computed from Hub data).\n\n## Why\n##"
+   },
+   {
+    "day": 13,
+    "slug": "release-notes",
+    "title": "Release Notes",
+    "pattern": "Map-reduce summarisation",
+    "folder": "day-013-release-notes",
+    "model": "gemini-3.5-flash-lite",
+    "status": "pass",
+    "exit_code": 0,
+    "metrics": {
+     "passed": true,
+     "elapsed_s": 5.09,
+     "model": "gemini-3.5-flash-lite",
+     "model_calls": 7,
+     "tool_calls": 1,
+     "tool_budget": 3,
+     "calls_by_tool": {
+      "git_log": 1
+     },
+     "prompt_tokens": 7862,
+     "output_tokens": 1839,
+     "cost_usd": null,
+     "checks": {
+      "commits_collected": true,
+      "map_covers_every_commit": true,
+      "map_invented_nothing": true,
+      "notes_cover_every_commit": true,
+      "notes_invented_nothing": true,
+      "commits": 22
+     },
+     "output_chars": 2174
+    },
+    "stderr_tail": "Installed 32 packages in 20ms\n  \u2192 git_log(max_count=30)\n  \u21c9 mapper_3 done\n  \u21c9 mapper_4 done\n  \u21c9 mapper_1 done\n  \u21c9 mapper_2 done\n\n\u2014 5.1s \u00b7 7 model calls \u00b7 1/3 tool calls {'git_log': 1} \u00b7 7,862 in / 1,839 out tokens\n\u2713 All 22 commits classified and cited; none invented.",
+    "output_excerpt": "# Release notes: reportkit\nRange: the last 30 commits\n## Highlights\nThis release introduces performance streaming for large inputs alongside new features like CSV export, JSON output, and dark theme support. Users must upgrade to Python 3.10 or higher and update any command line usage of `--out` to `--output`.\n## Breaking changes\n- Drop support for Python 3.9 and set Python 3.10 as the minimum required version. (`abf0cc0`)\n- The command line argument --out has been renamed to --output. (`97f4596`)\n## Features\n- Add a new JSON output mode option. (`ae279df`)\n- Introduced a dark theme option for the HTML report. (`b75783f`)\n- Added a new --since filter option to the list command. (`d77ec12`)\n- Add support for exporting reports in CSV format. (`233441f`)\n## Fixes\n- Fix incorrect timezones in "
+   },
+   {
+    "day": 14,
+    "slug": "paper-debate",
+    "title": "Paper Debate",
+    "pattern": "Multi-agent debate",
+    "folder": "day-014-paper-debate",
+    "model": "gemini-3.5-flash-lite",
+    "status": "pass",
+    "exit_code": 0,
+    "metrics": {
+     "passed": true,
+     "elapsed_s": 7.53,
+     "model": "gemini-3.5-flash-lite",
+     "model_calls": 7,
+     "tool_calls": 1,
+     "tool_budget": 10,
+     "calls_by_tool": {
+      "get_abstract": 1
+     },
+     "prompt_tokens": 14149,
+     "output_tokens": 864,
+     "cost_usd": null,
+     "checks": {
+      "claims_extracted": true,
+      "both_sides_heard": true,
+      "ruling_covers_every_claim": true,
+      "citations_verified": true
+     },
+     "output_chars": 3573
+    },
+    "stderr_tail": "Downloading aiohttp (1.8MiB)\n Downloaded aiohttp\nInstalled 45 packages in 16ms\n  \u2192 [reader] get_abstract(paper_id='1706.03762')\n  \u25e6 round 1: advocate spoke\n  \u25e6 round 1: advocate spoke\n  \u25e6 round 1: skeptic spoke\n  \u25e6 round 1: skeptic spoke\n  \u25e6 round 2: advocate spoke\n  \u25e6 round 2: advocate spoke\n  \u25e6 round 2: skeptic spoke\n  \u25e6 round 2: skeptic spoke\n  \u25e6 round 2: judge spoke\n\n\u2014 7.5s \u00b7 2 rounds \u00b7 7 model calls \u00b7 1/10 tool calls {'get_abstract': 1} \u00b7 14,149 in / 864 out tokens\n\u2713 Both sides heard, every claim ruled on, every cited arXiv ID returned by a tool.",
+    "output_excerpt": "# Paper debate: arXiv:1706.03762\n\n## The paper's claims\nTitle: Attention Is All You Need\narXiv: 1706.03762\nClaims:\nC1: The Transformer model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over existing best results including ensembles by over 2 BLEU.\nC2: On the WMT 2014 English-to-French translation task, the model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs.\nC3: The Transformer generalizes well to other tasks by being successfully applied to English constituency parsing with both large and limited training data.\n\n## Ruling (confidence: medium)\nBuilders can rely on the specific BLEU scores and training metrics reported in the abstract. Generalization claims to broader tasks based on a single "
+   },
+   {
+    "day": 15,
+    "slug": "agent-evals",
+    "title": "Agent Evals",
+    "pattern": "Evals as code (trajectory + response scoring)",
+    "folder": "day-015-agent-evals",
+    "model": "gemini-3.5-flash-lite",
+    "status": "pass",
+    "exit_code": 0,
+    "metrics": {
+     "passed": true,
+     "elapsed_s": 7.28,
+     "model": "gemini-3.5-flash-lite",
+     "model_calls": 8,
+     "tool_calls": 3,
+     "tool_budget": 30,
+     "calls_by_tool": {
+      "convert_time": 3
+     },
+     "prompt_tokens": 9351,
+     "output_tokens": 205,
+     "cost_usd": null,
+     "checks": {
+      "tool_trajectory_avg_score": true,
+      "response_match_score": true,
+      "scores": {
+       "tool_trajectory_avg_score": 1.0,
+       "response_match_score": 0.87
+      }
+     },
+     "output_chars": 436
+    },
+    "stderr_tail": "/home/runner/work/agent-a-day/agent-a-day/day-015-agent-evals/.venv/lib/python3.12/site-packages/google/adk/evaluation/metric_evaluator_registry.py:285: UserWarning: [EXPERIMENTAL] MetricEvaluatorRegistry: This feature is experimental and may change or be removed in future versions without notice. It may introduce breaking changes at any time.\n  return MetricEvaluatorRegistry()\n/home/runner/work/agent-a-day/agent-a-day/day-015-agent-evals/agent_evals/suite.py:66: UserWarning: [EXPERIMENTAL] UserSimulatorProvider: This feature is experimental and may change or be removed in future versions without notice. It may introduce breaking changes at any time.\n  user_simulator_provider=UserSimulatorProvider(user_simulator_config=config.user_simulator_config),\n/home/runner/work/agent-a-day/agent-a-day/day-015-agent-evals/agent_evals/suite.py:63: UserWarning: [EXPERIMENTAL] LocalEvalService: This feature is experimental and may change or be removed in future versions without notice. It may introduce breaking changes at any time.\n  service = LocalEvalService(\n/home/runner/work/agent-a-day/agent-a-day/day-015-agent-evals/.venv/lib/python3.12/site-packages/google/adk/evaluation/simulation/user_simulator_provider.py:169: UserWarning: [EXPERIMENTAL] StaticUserSimulator: This feature is experimental and may change or be removed in future versions without notice. It may introduce breaking changes at any time.\n  static_simulator = StaticUserSimulator(\n/home/runner/work/agent-a-day/agent-a-day/day-015-agent-evals/.venv/lib/python3.12/site-packages/google/adk/evaluation/simulation/static_user_simulator.py:39: UserWarning: [EXPERIMENTAL] UserSimulator: This feature is experimental and may change or be removed in future versions without notice. It may introduce breaking changes at any time.\n  super().__init__(\nInstalled 31 packages in 17ms\n\n\u2014 7.3s \u00b7 8 model calls \u00b7 3/30 tool calls {'convert_time': 3} \u00b7 9,351 in / 205 out tokens\n\u2713 tool_trajectory_avg_score = 1.00 (threshold 1.0)\n\u2713 response_match_score = 0.87 (threshold 0.6)",
+    "output_excerpt": "# Time Desk eval report\n\n| Case | tool_trajectory_avg_score | response_match_score |\n|---|---|---|\n| tokyo_to_kolkata | 1.00 | 1.00 |\n| singapore_to_kathmandu | 1.00 | 1.00 |\n| dubai_to_karachi | 1.00 | 1.00 |\n| off_topic_no_tools | 1.00 | 0.92 |\n| missing_zone_asks | 1.00 | 0.43 |\n\n| Metric | Mean | Threshold | Result |\n|---|---|---|---|\n| tool_trajectory_avg_score | 1.00 | 1.0 | pass |\n| response_match_score | 0.87 | 0.6 | pass |\n"
+   },
+   {
+    "day": 16,
+    "slug": "kg-builder",
+    "title": "KG Builder",
+    "pattern": "Extraction \u2192 graph writes",
+    "folder": "day-016-kg-builder",
+    "model": "gemini-3.5-flash-lite",
+    "status": "fail",
+    "exit_code": 1,
+    "metrics": {
+     "passed": false,
+     "elapsed_s": 11.29,
+     "model": "gemini-3.5-flash-lite",
+     "model_calls": 7,
+     "tool_calls": 4,
+     "tool_budget": 10,
+     "calls_by_tool": {
+      "fetch": 2,
+      "create_entities": 1,
+      "open_nodes": 1
+     },
+     "prompt_tokens": 27973,
+     "output_tokens": 820,
+     "cost_usd": null,
+     "checks": {
+      "pages_fetched": true,
+      "graph_extracted": false,
+      "read_back": true,
+      "entities_persisted": true,
+      "relations_persisted": true,
+      "no_writes_outside_plan": true,
+      "entities": 3,
+      "relations": 0,
+      "dropped": 2,
+      "gate_blocks": [],
+      "missing_entities": [],
+      "missing_relations": []
+     },
+     "output_chars": 976
+    },
+    "stderr_tail": "added 31 packages, and audited 32 packages in 1s\n\n10 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\n  \u2192 [fetcher] fetch(url='https://peps.python.org/pep-0526/')\nHTTP Request: GET https://peps.python.org/robots.txt \"HTTP/1.1 404 Not Found\"\nHTTP Request: GET https://peps.python.org/pep-0526/ \"HTTP/1.1 200 OK\"\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: '@modelcontextprotocol/server-memory@2.0.1',\nnpm warn EBADENGINE   required: { node: '>=24' },\nnpm warn EBADENGINE   current: { node: 'v22.24.0', npm: '10.9.9' }\nnpm warn EBADENGINE }\nKnowledge Graph MCP Server running on stdio\n  \u2192 [writer] create_entities(entities=[{'entityType': 'work', 'name': 'PEP 484', 'observations': ['PEP 484 introduce...)\n  \u2192 [writer] open_nodes(names=['PEP 484', 'mypy', 'typing'])\n\n\u2014 11.3s \u00b7 7 model calls \u00b7 4/10 tool calls {'fetch': 2, 'create_entities': 1, 'open_nodes': 1} \u00b7 27,973 in / 820 out tokens\n\u2717 check failed: graph_extracted",
+    "output_excerpt": "# Knowledge graph from 2 sources\n\n## Sources\n\n- https://peps.python.org/pep-0484/ (fetched)\n- https://peps.python.org/pep-0526/ (fetched)\n\n## Entities\n\n| Entity | Type | Graph | Evidence |\n|---|---|---|---|\n| PEP 484 | work | new | \"PEP 484 introduced type hints, a.k.a. type annotations.\" |\n| mypy | technology | new | \"The proposal is strongly inspired by mypy.\" |\n| typing | product | new | \"The example here uses a custom type Sequence, imported from a pure-Python module typing.\" |\n\n## Relations\n\nNone of the proposed relations were grounded in a quote.\n\n## Graph\n\n```mermaid\nflowchart LR\n  n0[\"PEP 484<br/>work\"]\n  n1[\"mypy<br/>technology\"]\n  n2[\"typing<br/>product\"]\n```\n\n## Store\n\nRead back from the memory server: 3/3 entities and 0/0 relations present (3 entities newly created, 0 already k"
+   },
+   {
+    "day": 17,
+    "slug": "jd-matcher",
+    "title": "JD Matcher",
+    "pattern": "Structured comparison",
+    "folder": "day-017-jd-matcher",
+    "model": "gemini-3.5-flash-lite",
+    "status": "pass",
+    "exit_code": 0,
+    "metrics": {
+     "passed": true,
+     "elapsed_s": 4.37,
+     "model": "gemini-3.5-flash-lite",
+     "model_calls": 3,
+     "tool_calls": 2,
+     "tool_budget": 6,
+     "calls_by_tool": {
+      "read_text_file": 2
+     },
+     "prompt_tokens": 5125,
+     "output_tokens": 875,
+     "cost_usd": null,
+     "checks": {
+      "documents_read": true,
+      "enough_requirements": true,
+      "all_quotes_verified": true,
+      "score_computed": true,
+      "problems": [],
+      "counts": {
+       "met": 4,
+       "partial": 1,
+       "gap": 3,
+       "requirements": 8,
+       "bullets": 3
+      },
+      "score": 65.4
+     },
+     "output_chars": 2269
+    },
+    "stderr_tail": "npm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: '@modelcontextprotocol/server-filesystem@2.1.0',\nnpm warn EBADENGINE   required: { node: '>=24' },\nnpm warn EBADENGINE   current: { node: 'v22.24.0', npm: '10.9.9' }\nnpm warn EBADENGINE }\nnpm warn deprecated glob@13.0.7: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nSecure MCP Filesystem Server running on stdio\nClient does not support MCP Roots, using allowed directories set from server args: [\n  '/home/runner/work/agent-a-day/agent-a-day/day-017-jd-matcher/samples'\n]\n  \u2192 [reader] read_text_file(path='cv.md')\n  \u2192 [reader] read_text_file(path='job.md')\n\n\u2014 4.4s \u00b7 3 model calls \u00b7 2/6 tool calls {'read_text_file': 2} \u00b7 5,125 in / 875 out tokens\n\u2713 8 requirements scored; every quote was found in the CV or job text.",
+    "output_excerpt": "# CV vs job: Senior Data Platform Engineer\n\n**Fit score: 65.4 / 100** \u00b7 Partial match (1 must-have gap)  \n_Must-haves count double; met = 1, partial = 0.5, gap = 0. Computed by code, not by the model._\n\nAlex Rivera has a strong background in Python, Snowflake, Airflow, Kubernetes, and AWS that matches most of the core platform requirements. However, the CV lacks explicit experience with Kafka streaming pipelines, dbt, and the retail domain.\n\n## Requirements\n\n| Requirement | Importance | Status | Evidence from the CV |\n|---|---|---|---|\n| 5+ years experience in Python | must | \u2705 met | \u201cBackend engineer with 6 years of experience building data pipelines and APIs for logistics software.\u201d |\n| Cloud data warehouse experience | must | \u2705 met | \u201cWrote Airflow pipelines in Python that loaded 2 TB o"
+   },
+   {
+    "day": 18,
+    "slug": "competitor-scan",
+    "title": "Competitor Scan",
+    "pattern": "Search \u2192 extract \u2192 normalise",
+    "folder": "day-018-competitor-scan",
+    "model": "gemini-3.5-flash-lite",
+    "status": "fail",
+    "exit_code": 1,
+    "metrics": {
+     "passed": false,
+     "elapsed_s": 4.73,
+     "model": "gemini-3.5-flash-lite",
+     "model_calls": 6,
+     "tool_calls": 3,
+     "tool_budget": 14,
+     "calls_by_tool": {
+      "search": 3
+     },
+     "prompt_tokens": 8620,
+     "output_tokens": 130,
+     "cost_usd": null,
+     "checks": {
+      "table_verified": false,
+      "rows_left_out": 0,
+      "problems": [
+       "only 0 verified product row(s); need at least 2"
+      ]
+     },
+     "output_chars": 295
+    },
+    "stderr_tail": "[01/02/27 01:51:34] INFO     HTTP Request: POST                  _client.py:1740\n                             https://html.duckduckgo.com/html                   \n                             \"HTTP/1.1 202 Accepted\"                            \n/home/runner/.cache/uv/archive-v0/E0D_heTxrQSOHHD5/lib/python3.12/site-packages/duckduckgo_mcp_server/server.py:582: MCPDeprecationWarning: The logging capability is deprecated as of 2026-07-28 (SEP-2577).\n  await ctx.info(\n/home/runner/.cache/uv/archive-v0/E0D_heTxrQSOHHD5/lib/python3.12/site-packages/duckduckgo_mcp_server/server.py:489: MCPDeprecationWarning: The logging capability is deprecated as of 2026-07-28 (SEP-2577).\n  await ctx.error(str(e))\n/home/runner/.cache/uv/archive-v0/E0D_heTxrQSOHHD5/lib/python3.12/site-packages/mcp/server/mcpserver/context.py:391: MCPDeprecationWarning: The logging capability is deprecated as of 2026-07-28 (SEP-2577).\n  await self.log(\"error\", data, logger_name=logger_name)  # pyright: ignore[reportDeprecated]\n  \u2192 [discover] search(max_results=10, query='open source feature flag platforms')\n[01/02/27 01:51:35] INFO     HTTP Request: POST                  _client.py:1740\n                             https://html.duckduckgo.com/html                   \n                             \"HTTP/1.1 202 Accepted\"                            \n  \u2192 [discover] search(query='feature flag tools pricing', max_results=10)\n                    INFO     HTTP Request: POST                  _client.py:1740\n                             https://html.duckduckgo.com/html                   \n                             \"HTTP/1.1 202 Accepted\"                            \n\n\u2014 4.7s \u00b7 6 model calls \u00b7 3/14 tool calls {'search': 3} \u00b7 8,620 in / 130 out tokens\n\u2717 only 0 verified product row(s); need at least 2",
+    "output_excerpt": "# Competitor landscape: open-source feature flag platforms for small teams\n\n| Product | What it is | Pricing model | Starting price | Open source | Differentiator |\n|---|---|---|---|---|---|\n\n## Evidence\n\n\n## Caveats\n\n- The extraction notes were NONE, so no products were returned.\n\n## Sources\n\n"
+   },
+   {
+    "day": 19,
+    "slug": "api-migrator",
+    "title": "API Migrator",
+    "pattern": "Diff reasoning over docs",
+    "folder": "day-019-api-migrator",
+    "model": "gemini-3.5-flash-lite",
+    "status": "fail",
+    "exit_code": 1,
+    "metrics": {
+     "passed": false,
+     "elapsed_s": 8.67,
+     "model": "gemini-3.5-flash-lite",
+     "model_calls": 6,
+     "tool_calls": 5,
+     "tool_budget": 8,
+     "calls_by_tool": {
+      "microsoft_docs_search": 2,
+      "resolve-library-id": 1,
+      "microsoft_code_sample_search": 2
+     },
+     "prompt_tokens": 36153,
+     "output_tokens": 3263,
+     "cost_usd": null,
+     "checks": {
+      "covered_by_docs": true,
+      "sections_present": true,
+      "sources_verified": true,
+      "diff_grounded": false,
+      "code_grounded": true,
+      "missing_sections": [],
+      "unverified_sources": [],
+      "ungrounded_symbols": [
+       "new:blob_client.upload_blob(...)",
+       "old:block_blob_service.create_blob_from_text(...)"
+      ],
+      "ungrounded_calls": []
+     },
+     "output_chars": 3551
+    },
+    "stderr_tail": "Failed to configure mTLS using AsyncAuthorizedSession: Your default credentials were not found. To set up Application Default Credentials, see https://cloud.google.com/docs/authentication/external/set-up-adc for more information.\nFailed to configure mTLS using AsyncAuthorizedSession: Your default credentials were not found. To set up Application Default Credentials, see https://cloud.google.com/docs/authentication/external/set-up-adc for more information.\nContext7 Documentation MCP Server v4.4.4 running on stdio\nContext7 Documentation MCP Server v4.4.4 running on stdio\n  \u2192 [new_researcher] microsoft_docs_search(query='Azure Storage Blob Python SDK v12 migration guide BlockBlobService BlobServiceCl...)\n  \u2192 [old_researcher] resolve-library-id(libraryName='azure-storage-blob', query='BlockBlobService version 2.1')\n  \u2192 [old_researcher] microsoft_docs_search(query='BlockBlobService azure storage python 2.1')\n  \u2192 [old_researcher] microsoft_code_sample_search(language='python', query='BlockBlobService')\n  \u2192 [new_researcher] microsoft_code_sample_search(language='python', query='BlobServiceClient container client upload_blob get_blob_client')\n\n\u2014 8.7s \u00b7 6 model calls \u00b7 5/8 tool calls {'microsoft_docs_search': 2, 'resolve-library-id': 1, 'microsoft_code_sample_search': 2} \u00b7 36,153 in / 3,263 out tokens\n\u2717 Breaking-change APIs not found in the matching docs: new:blob_client.upload_blob(...), old:block_blob_service.create_blob_from_text(...)",
+    "output_excerpt": "## Summary\nThis migration plan details the upgrade path for the Azure Storage Blob Python SDK from the legacy version 2.1 (`BlockBlobService`) to the current version 12 (`BlobServiceClient`). The migration involves transitioning from a single monolithic service client to a hierarchical client design (`BlobServiceClient`, `ContainerClient`, and `BlobClient`) along with modernized authentication mechanisms such as `DefaultAzureCredential`.\n\n## Breaking changes\n\n| Old API | New API | Evidence |\n| :--- | :--- | :--- |\n| `BlockBlobService` | `BlobServiceClient` | `https://learn.microsoft.com/azure/storage/blobs/storage-blob-upload-python#set-up-your-environment` |\n| `block_blob_service.create_blob_from_text(...)` | `blob_client.upload_blob(...)` | `https://learn.microsoft.com/azure/storage/blob"
+   },
+   {
+    "day": 20,
+    "slug": "pr-reviewer",
+    "title": "PR Reviewer",
+    "pattern": "Read-only scoped credentials",
+    "folder": "day-020-pr-reviewer",
+    "model": "gemini-3.5-flash-lite",
+    "status": "pass",
+    "exit_code": 0,
+    "metrics": {
+     "passed": true,
+     "elapsed_s": 6.84,
+     "model": "gemini-3.5-flash-lite",
+     "model_calls": 4,
+     "tool_calls": 3,
+     "tool_budget": 6,
+     "calls_by_tool": {
+      "fetch": 3
+     },
+     "prompt_tokens": 48121,
+     "output_tokens": 463,
+     "cost_usd": null,
+     "checks": {
+      "diff_read": true,
+      "sections_present": true,
+      "files_verified": true,
+      "unseen_files": []
+     },
+     "output_chars": 1500
+    },
+    "stderr_tail": "Installed 46 packages in 23ms\n  \u2192 fetch(url='https://github.com/tallaprs15/agent-a-day/pull/1.diff')\nHTTP Request: GET https://github.com/tallaprs15/agent-a-day/pull/1.diff \"HTTP/1.1 302 Found\"\nHTTP Request: GET https://patch-diff.githubusercontent.com/raw/tallaprs15/agent-a-day/pull/1.diff \"HTTP/1.1 200 OK\"\n  \u2192 fetch(start_index=20000, url='https://github.com/tallaprs15/agent-a-day/pull/1.diff')\nHTTP Request: GET https://github.com/tallaprs15/agent-a-day/pull/1.diff \"HTTP/1.1 302 Found\"\nHTTP Request: GET https://patch-diff.githubusercontent.com/raw/tallaprs15/agent-a-day/pull/1.diff \"HTTP/1.1 200 OK\"\n  \u2192 fetch(start_index=40000, url='https://github.com/tallaprs15/agent-a-day/pull/1.diff')\nHTTP Request: GET https://github.com/tallaprs15/agent-a-day/pull/1.diff \"HTTP/1.1 302 Found\"\nHTTP Request: GET https://patch-diff.githubusercontent.com/raw/tallaprs15/agent-a-day/pull/1.diff \"HTTP/1.1 200 OK\"\n\n\u2014 6.8s \u00b7 4 model calls \u00b7 3/6 tool calls {'fetch': 3} \u00b7 48,121 in / 463 out tokens\n\u2713 Diff was read, sections are present, and every cited file appears in the diff.",
+    "output_excerpt": "# Review: tallaprs15/agent-a-day#1\n\n## Summary\nThis pull request adds Day 003 (\"Docs Copilot\") to the agent repository. It implements a two-stage sequential ADK agent (`researcher` + `answerer`) that uses Model Context Protocol (MCP) servers (Context7 and Microsoft Learn) to answer library API questions and deterministically verifies that cited sources and code function calls exist in the retrieved evidence.\n\n## Findings\n| Severity | Location | Issue | Suggested fix |\n|---|---|---|---|\n| Low | `day-003-docs-copilot/docs_copilot/ledger.py:96` | `LIBRARY_ID.findall(sources)` checks whether library IDs appear anywhere in the accumulated evidence string, but does not verify that the specific ID was returned alongside its corresponding content or source context. | Consider checking if the libra"
+   },
+   {
+    "day": 21,
+    "slug": "issue-triager",
+    "title": "Issue Triager",
+    "pattern": "Classification + retrieval",
+    "folder": "day-021-issue-triager",
+    "model": "gemini-3.5-flash-lite",
+    "status": "pass",
+    "exit_code": 0,
+    "metrics": {
+     "passed": true,
+     "elapsed_s": 4.08,
+     "model": "gemini-3.5-flash-lite",
+     "model_calls": 4,
+     "tool_calls": 3,
+     "tool_budget": 8,
+     "calls_by_tool": {
+      "fetch": 3
+     },
+     "prompt_tokens": 7863,
+     "output_tokens": 268,
+     "cost_usd": 0.0008935000000000001,
+     "checks": {
+      "issue_read": true,
+      "labels_listed": true,
+      "sections_present": true,
+      "labels_exist": true,
+      "duplicates_grounded": true,
+      "owners_grounded": true
+     },
+     "output_chars": 562
+    },
+    "stderr_tail": "  \u2192 fetch(url='https://api.github.com/repos/tallaprs15/agent-a-day/issues/2')\nHTTP Request: GET https://api.github.com/repos/tallaprs15/agent-a-day/issues/2 \"HTTP/1.1 200 OK\"\n  \u2192 fetch(url='https://api.github.com/repos/tallaprs15/agent-a-day/labels')\nHTTP Request: GET https://api.github.com/repos/tallaprs15/agent-a-day/labels?per_page=20&page=1 \"HTTP/1.1 200 OK\"\n  \u2192 fetch(url='https://api.github.com/search/issues?q=Context7+source+checks+repo:tallaprs15/agent-a-day+is:pr')\nHTTP Request: GET https://api.github.com/search/issues?q=Context7+source+checks+repo:tallaprs15/agent-a-day+is:pr&per_page=20&page=1 \"HTTP/1.1 200 OK\"\n\n\u2014 4.1s \u00b7 4 model calls \u00b7 3/8 tool calls {'fetch': 3} \u00b7 7,863 in / 268 out tokens \u00b7 ~$0.0009\n\u2713 Issue and labels were read; every label, duplicate and owner named in the triage came from tool results.",
+    "output_excerpt": "# Triage: tallaprs15/agent-a-day#2 - Day 003: fix Context7 source checks and per-question ledger reset in adk web\n## Classification\nbug / high / The pull request title and body explicitly describe fixing two bugs encountered while live-testing Docs Copilot.\n## Labels\n- `bug` - Fixes bugs found during live-testing of Context7 source checks and ledger reset.\n## Possible duplicates\n- None found\n## Suggested owners\n- @tallaprs15 - Author of the pull request.\n## Next step\nSince the pull request is already closed, no further action is required from a maintainer."
+   },
+   {
+    "day": 22,
+    "slug": "model-router",
+    "title": "Model Router",
+    "pattern": "Cost-aware routing",
+    "folder": "day-022-model-router",
+    "model": "gemini-3.5-flash-lite",
+    "status": "pass",
+    "exit_code": 0,
+    "metrics": {
+     "passed": true,
+     "elapsed_s": 3.69,
+     "model": "gemini-3.5-flash-lite",
+     "model_calls": 3,
+     "tool_calls": 1,
+     "tool_budget": 6,
+     "calls_by_tool": {
+      "fetch": 1
+     },
+     "prompt_tokens": 2142,
+     "output_tokens": 124,
+     "cost_usd": null,
+     "checks": {
+      "route_recorded": true,
+      "router_output_usable": true,
+      "worker_matches_policy": true,
+      "router_always_lite": true,
+      "no_tool_errors": true,
+      "answer_nonempty": true,
+      "fetched_when_url_given": true,
+      "route": "lite",
+      "difficulty": 2
+     },
+     "output_chars": 252
+    },
+    "stderr_tail": "  \u2192 [lite_worker] fetch(url='https://example.com')\nHTTP Request: GET https://example.com/robots.txt \"HTTP/1.1 404 Not Found\"\nHTTP Request: GET https://example.com/ \"HTTP/1.1 200 OK\"\nmcp-server-fetch: installing Readability.js's dependencies with npm in /home/runner/.cache/uv/archive-v0/X_-XemWav3c79Lhc/lib/python3.12/site-packages/readabilipy/javascript (first use; this contacts the npm registry)\n\nadded 31 packages in 603ms\n\nroute: lite (gemini-3.5-flash-lite) \u00b7 difficulty 2/9 {'reasoning_depth': 1, 'multi_step': 1, 'precision_risk': 0}\n\u2014 3.7s \u00b7 3 model calls {'gemini-3.5-flash-lite': 3} \u00b7 1/6 tool calls {'fetch': 1} (0 failed) \u00b7 2,142 in / 124 out tokens\n\u2713 Routed to the lite model; the worker that ran matches the routing policy and the answer is non-empty.",
+    "output_excerpt": "This webpage serves as an example domain intended for use in documentation illustrations without requiring prior coordination or permission. It explicitly notes that it is not an active service and warns against relying on it for testing or monitoring."
+   },
+   {
+    "day": 23,
+    "slug": "a11y-auditor",
+    "title": "A11y Auditor",
+    "pattern": "Browser + rubric",
+    "folder": "day-023-a11y-auditor",
+    "model": "gemini-3.5-flash-lite",
+    "status": "fail",
+    "exit_code": 1,
+    "metrics": {
+     "passed": false,
+     "elapsed_s": 7.06,
+     "model": "gemini-3.5-flash-lite",
+     "model_calls": 9,
+     "tool_calls": 8,
+     "tool_budget": 12,
+     "calls_by_tool": {
+      "browser_navigate": 1,
+      "browser_snapshot": 4,
+      "browser_press_key": 3
+     },
+     "prompt_tokens": 21240,
+     "output_tokens": 716,
+     "cost_usd": null,
+     "checks": {
+      "sections_present": true,
+      "rubric_complete": true,
+      "evidence_verified": false,
+      "pages_verified": true,
+      "missing_sections": [],
+      "rubric_problems": [],
+      "unverified_evidence": [
+       "- generic [ref=e6]:\\n    - heading \"todos\" [level=1] [ref=e7]\\n    - textbox \"What needs to be done?\" [active] [ref=e8]",
+       "- generic [ref=e1]:\\n  - generic [ref=e2]:\\n    - text: This is just a demo of TodoMVC for testing, not the\\n    - link \"real TodoMVC app.\" [ref=e3] [cursor=pointer]:"
+      ],
+      "unverified_pages": [],
+      "blocked": []
+     },
+     "output_chars": 1895
+    },
+    "stderr_tail": "  \u2192 browser_navigate(url='https://demo.playwright.dev/todomvc/')\n  \u2192 browser_snapshot()\n  \u2192 browser_press_key(key='Tab')\n  \u2192 browser_snapshot()\n  \u2192 browser_press_key(key='Tab')\n  \u2192 browser_snapshot()\n  \u2192 browser_press_key(key='Tab')\n  \u2192 browser_snapshot()\n\n\u2014 7.1s \u00b7 9 model calls \u00b7 8/12 tool calls {'browser_navigate': 1, 'browser_snapshot': 4, 'browser_press_key': 3} \u00b7 21,240 in / 716 out tokens\n\u2717 Evidence not found in any tool result: - generic [ref=e6]:\\n    - heading \"todos\" [level=1] [ref=e7]\\n    - textbox \"What needs to be done?\" [active] [ref=e8]; - generic [ref=e1]:\\n  - generic [ref=e2]:\\n    - text: This is just a demo of TodoMVC for testing, not the\\n    - link \"real TodoMVC app.\" [ref=e3] [cursor=pointer]:",
+    "output_excerpt": "## Summary\nWe audited the Playwright TodoMVC demo page for accessibility against WCAG 2.1 Level A and AA standards using automated accessibility tree inspection and keyboard navigation. The page has a clear title and proper heading hierarchy, but suffers from missing landmark regions for bypass blocks and an improper semantic container structure for lists and sections.\n\n## Scorecard\n| WCAG | Criterion | Result | Findings |\n|---|---|---|---|\n| 1.1.1 | Non-text Content (Level A) | Pass | - |\n| 1.3.1 | Info and Relationships (Level A) | Fail | A11Y-1 |\n| 2.1.1 | Keyboard (Level A) | Pass | - |\n| 2.4.1 | Bypass Blocks (Level A) | Fail | A11Y-2 |\n| 2.4.2 | Page Titled (Level A) | Pass | - |\n| 2.4.4 | Link Purpose (In Context) (Level A) | Pass | - |\n| 2.4.6 | Headings and Labels (Level AA) | Pas"
+   },
+   {
+    "day": 24,
+    "slug": "dataset-scout",
+    "title": "Dataset Scout",
+    "pattern": "Retrieval + summarisation",
+    "folder": "day-024-dataset-scout",
+    "model": "gemini-3.5-flash-lite",
+    "status": "fail",
+    "exit_code": 1,
+    "metrics": {
+     "passed": false,
+     "elapsed_s": 6.03,
+     "model": "gemini-3.5-flash-lite",
+     "model_calls": 6,
+     "tool_calls": 5,
+     "tool_budget": 10,
+     "calls_by_tool": {
+      "hub_repo_search": 2,
+      "hub_repo_details": 3
+     },
+     "prompt_tokens": 18685,
+     "output_tokens": 852,
+     "cost_usd": null,
+     "checks": {
+      "citations_verified": true,
+      "shortlist_has_2_or_more": false,
+      "structure_inspected": true,
+      "load_snippet_present": true,
+      "unverified_ids": []
+     },
+     "output_chars": 2382
+    },
+    "stderr_tail": "  - Check for typos in function name\n  \u2192 hub_repo_details(operations=['overview', 'dataset_structure'], repo_ids=['bitext/Bitext-customer-support...)\n  \u2192 hub_repo_details(config='default', split='train', operations=['dataset_preview'], repo_ids=['bitext/Bite...)\n  \u2192 hub_repo_search(filters=['language:en'], limit=5, sort='downloads', query='customer support tickets int...)\nTool 'hub_repo_search' not found.\nAvailable tools: hub_repo_details\n\nPossible causes:\n  1. LLM hallucinated the function name - review agent instruction clarity\n  2. Tool not registered - verify agent.tools list\n  3. Name mismatch - check for typos\n\nSuggested fixes:\n  - Review agent instruction to ensure tool usage is clear\n  - Verify tool is included in agent.tools list\n  - Check for typos in function name\n  \u2192 hub_repo_details(operations=['overview', 'dataset_structure'], repo_ids=['bitext/Bitext-customer-support...)\n\n\u2014 6.0s \u00b7 6 model calls \u00b7 5/10 tool calls {'hub_repo_search': 2, 'hub_repo_details': 3} \u00b7 18,685 in / 852 out tokens\n\u2717 check failed: shortlist_has_2_or_more",
+    "output_excerpt": "# Dataset guide: Customer support intent classification\n> Fine-tune a small model to classify customer support tickets by intent, English, permissive licence\n\n## Recommendation\nStart with [bitext/Bitext-customer-support-llm-chatbot-training-dataset](https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset) as it provides a clean, well-structured set of English customer support instructions mapped directly to intents and categories with over 139K downloads.\n\n## Shortlist\n| Dataset | Fit | Size | Licence | Downloads | Last updated |\n|---|---|---|---|---|---|\n| [bitext/Bitext-customer-support-llm-chatbot-training-dataset](https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset) | High (includes direct intent & category lab"
+   },
+   {
+    "day": 25,
+    "slug": "deep-planner",
+    "title": "Deep Planner",
+    "pattern": "Explicit reasoning tool",
+    "folder": "day-025-deep-planner",
+    "model": "gemini-3.5-flash-lite",
+    "status": "pass",
+    "exit_code": 0,
+    "metrics": {
+     "passed": true,
+     "elapsed_s": 9.15,
+     "model": "gemini-3.5-flash-lite",
+     "model_calls": 7,
+     "tool_calls": 5,
+     "tool_budget": 10,
+     "calls_by_tool": {
+      "sequentialthinking": 5
+     },
+     "prompt_tokens": 16753,
+     "output_tokens": 1797,
+     "cost_usd": null,
+     "checks": {
+      "graph_valid": true,
+      "steps_have_checks": true,
+      "reasoned_stepwise": true,
+      "graph_problems": [],
+      "unchecked_steps": [],
+      "thinking_problems": []
+     },
+     "output_chars": 2428
+    },
+    "stderr_tail": "Sequential Thinking MCP Server running on stdio\n  \u2192 [thinker] sequentialthinking(thoughtNumber=1, totalThoughts=5, nextThoughtNeeded=True, thought=\"Goal: Launch a perso...)\n  \u2192 [thinker] sequentialthinking(thoughtNumber=2, thought=\"Definition of Done: A fully functional, publicly accessible c...)\n  \u2192 [thinker] sequentialthinking(thought='Decomposition (5-9 steps with dependencies):\\n1. Choose platform & stack (Mark...)\n  \u2192 [thinker] sequentialthinking(totalThoughts=5, thought='Stress-test decomposition: Are there missing steps or hidden ...)\n  \u2192 [thinker] sequentialthinking(thought='Final review and wrap up. The plan is solid, clear, and actionable. No revisio...)\n\n\u2014 9.2s \u00b7 7 model calls \u00b7 5/10 tool calls {'sequentialthinking': 5} \u00b7 16,753 in / 1,797 out tokens\n\u2713 Valid dependency graph, every step has an acceptance check, plan came from stepwise reasoning.",
+    "output_excerpt": "# Plan: Launch a personal blog about cycling.\n\n## Assumptions\n- Use a static site generator (e.g., Hugo/Jekyll) or lightweight CMS (e.g., Ghost) hosted on a provider like Netlify, Vercel, or GitHub Pages.\n- Secure a custom domain name (e.g., cyclingjourney.com).\n- Prepare an \"About\" page and at least 3 initial articles prior to public launch.\n\n## Steps (in dependency order)\n\n| # | Step | Needs | Effort | Done when |\n|---|---|---|---|---|\n| S1 | **Choose platform and stack**: Select whether to use a static site generator or a lightweight CMS for the blog architecture. | - | S | Platform choice is documented in a project notes file. |\n| S2 | **Register domain name and set up hosting/DNS**: Purchase a custom domain name and configure initial DNS records pointing to the hosting provider. | S1 "
+   },
+   {
+    "day": 26,
+    "slug": "a2a-duo",
+    "title": "A2A Duo",
+    "pattern": "Agent-to-agent (ADK A2A)",
+    "folder": "day-026-a2a-duo",
+    "model": "gemini-3.5-flash-lite",
+    "status": "pass",
+    "exit_code": 0,
+    "metrics": {
+     "passed": true,
+     "elapsed_s": 6.59,
+     "model": "gemini-3.5-flash-lite",
+     "model_calls": 4,
+     "tool_calls": 1,
+     "tool_budget": 8,
+     "calls_by_tool": {
+      "a2a:librarian": 1,
+      "search_papers": 1
+     },
+     "prompt_tokens": 5419,
+     "output_tokens": 1259,
+     "cost_usd": null,
+     "checks": {
+      "delegated_over_a2a": true,
+      "librarian_grounded": true,
+      "citations_verified": true,
+      "unverified_ids": [],
+      "ungrounded_librarian_ids": []
+     },
+     "output_chars": 3647
+    },
+    "stderr_tail": "  librarian serving A2A at http://127.0.0.1:60083/.well-known/agent-card.json\n  \u2192 librarian(request='speculative decoding for LLM inference')\n\n\u2014 6.6s \u00b7 4 model calls \u00b7 1/8 tool calls {'a2a:librarian': 1, 'search_papers': 1} \u00b7 5,419 in / 1,259 out tokens\n\u2713 Delegated over A2A; every cited ID traces back to an arXiv tool result.",
+    "output_excerpt": "# Speculative decoding for LLM inference: engineering brief\n\n## TL;DR            \n- Speculative decoding accelerates autoregressive LLM inference by pairing a lightweight draft mechanism with the target model to verify multiple candidate tokens in a single parallel forward pass.\n- Recent innovations expand beyond simple small-model drafters to include cross-depth coupling in looped transformers (LoopDive) and parallel block-drafting via conditional context retrieval (DLeap).\n- Adapters and self-distillation techniques (such as Tikhonov adapters) help bridge the gap between training-free probes and fully trained draft models without heavy backpropagation.\n\n## Key papers       \n| Paper | Core idea | Why it matters for builders |\n| :--- | :--- | :--- |\n| **[arXiv:2612.51084](https://arxiv.org"
+   },
+   {
+    "day": 27,
+    "slug": "cf-docs-helper",
+    "title": "CF Docs Helper",
+    "pattern": "Remote MCP over streamable HTTP",
+    "folder": "day-027-cf-docs-helper",
+    "model": "gemini-3.5-flash-lite",
+    "status": "pass",
+    "exit_code": 0,
+    "metrics": {
+     "passed": true,
+     "elapsed_s": 5.59,
+     "model": "gemini-3.5-flash-lite",
+     "model_calls": 2,
+     "tool_calls": 1,
+     "tool_budget": 6,
+     "calls_by_tool": {
+      "search_cloudflare_documentation": 1
+     },
+     "prompt_tokens": 17967,
+     "output_tokens": 532,
+     "cost_usd": null,
+     "checks": {
+      "all_sections_present": true,
+      "has_doc_links": true,
+      "links_verified": true,
+      "missing_sections": [],
+      "unverified_links": []
+     },
+     "output_chars": 1756
+    },
+    "stderr_tail": "  \u2192 search_cloudflare_documentation(query='Workers KV limits')\n\n\u2014 5.6s \u00b7 2 model calls \u00b7 1/6 tool calls {'search_cloudflare_documentation': 1} \u00b7 17,967 in / 532 out tokens\n\u2713 Sections present and every cited doc link was returned by the docs server.",
+    "output_excerpt": "## Answer\n\nWorkers KV limits depend on your plan and how you access the service:\n\n### Account and Namespace Limits\n* **Namespaces per account:** Up to 1,000 namespaces per account (available on both Free and Paid plans). Additional namespaces beyond the default can be purchased on the Paid plan.\n\n### Plan-based Usage Limits\n* **Free plan:**\n  * Keys read: 100,000 / day\n  * Keys written: 1,000 / day\n  * Keys deleted: 1,000 / day\n  * List requests: 1,000 / day\n  * Stored data: 1 GB\n* **Paid plan:**\n  * Keys read: 10 million / month (then $0.50 / million)\n  * Keys written: 1 million / month (then $5.00 / million)\n  * Keys deleted: 1 million / month (then $5.00 / million)\n  * List requests: 1 million / month (then $5.00 / million)\n  * Stored data: 1 GB (then $0.50 / GB-month)\n\n### Rate Limits "
+   }
+  ]
  }
 ]
